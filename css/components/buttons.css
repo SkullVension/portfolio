@@ -1,0 +1,12 @@
+/* Component: buttons, pills, filters */
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--bd);background:var(--pn);text-decoration:none;font-weight:800;transition:.2s}
+.btn.pri{background:var(--red);color:#09070c;border-color:var(--red)}
+.btn:hover{border-color:var(--red);box-shadow:0 0 16px rgba(255,45,65,.04)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fl button{min-height:44px;padding:0 16px;border:1px solid var(--bd);border-radius:8px;font:600 13px var(--mono);background:var(--pn)}
+.fl button[aria-pressed=true],.fl button[aria-selected=true]{background:var(--red);color:#09070c;border-color:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.links .btn:not(.sm){min-height:52px;padding:0 26px;font-size:1.05rem}
+.btn.sm{min-height:44px;font-size:13px;padding:0 16px}
+.btn{cursor:pointer}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px)}

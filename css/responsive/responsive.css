@@ -1,0 +1,14 @@
+/* Responsive: container/media queries and reduced motion */
+@container (min-width:560px){.fg,.cg{grid-template-columns:1fr 1fr}}
+@container (min-width:900px){.cg{grid-template-columns:repeat(3,1fr)}}
+@container (max-width:560px){.links .btn:not(.sm){flex:1 1 100%;justify-content:center}}
+@media(max-width:1000px){#ctl .ag,#ctl .prg,#ctl .pill,#ctl .sep1,#ctl #snd span{display:none}#ctl #snd{padding:0 8px}}
+@media(max-width:820px){
+#dmid{display:flex;flex-direction:column}
+#files{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd)}
+#editor{flex:1;border-right:0}
+#drawer{height:70dvh}
+body.dr #ctl{bottom:calc(70dvh + 12px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.row .l{transform:none!important}}
+@media(max-width:640px){#dnt{display:none}}

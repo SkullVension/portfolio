@@ -1,0 +1,82 @@
+/* Effects: live-build overlay, cursors, progress */
+#ov{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.bx{position:absolute;border:1px solid #fff}
+.bx s{position:absolute;width:7px;height:7px;background:#fff}
+.bx s:nth-child(1){left:-4px;top:-4px}
+.bx s:nth-child(2){right:-4px;top:-4px}
+.bx s:nth-child(3){left:-4px;bottom:-4px}
+.bx s:nth-child(4){right:-4px;bottom:-4px}
+.bx em{position:absolute;top:calc(100% + 8px);left:0;background:#2f7bff;color:#fff;font:600 11px var(--mono);padding:1px 6px;border-radius:3px;white-space:nowrap;font-style:normal}
+.gv{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.2)}
+.gh{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.2)}
+.cur{position:absolute;left:0;top:0;transition:opacity .4s}
+.cur svg{display:block;width:18px;height:18px}
+.cur span{position:absolute;left:14px;top:14px;color:#09070c;font:800 11px var(--mono);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.bx u{position:absolute;bottom:calc(100% + 6px);left:0;background:#fff;color:#09070c;font:700 10px var(--mono);padding:1px 6px;border-radius:3px;text-decoration:none;white-space:nowrap}
+.fx{position:absolute;border:1px solid var(--red);box-shadow:0 0 24px rgba(255,45,65,.07);animation:fx .6s ease-out forwards}
+@keyframes fx{from{opacity:1}to{opacity:0;transform:scale(1.05)}}
+.rp{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid #fff;border-radius:50%;animation:rp .5s ease-out forwards}
+@keyframes rp{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+#pg{position:fixed;left:0;top:0;height:3px;width:0;background:var(--red);box-shadow:0 0 10px var(--red);z-index:80;transition:width .4s,opacity .6s}
+#cnt{align-self:center;font:600 12px var(--mono);color:var(--mu)}
+#ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:2px;padding:4px 6px;background:rgba(15,12,20,.88);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#ctl button{position:relative;display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border-radius:8px;color:var(--mu);font:600 12px var(--mono);transition:.15s}
+#ctl button:hover:not(:disabled),#ctl button:focus-visible{background:#241a2a;color:#fff}
+#ctl button:disabled{opacity:.35;cursor:default}
+#ctl button[aria-pressed=true],#ctl button[aria-expanded=true]{color:var(--red)}
+#ctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ctl .sep{width:1px;height:20px;background:var(--bd);margin:0 4px}
+#cnt{margin:0 6px}
+@media(hover:hover){#ctl [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);white-space:nowrap;background:#fff;color:#09070c;font:600 11px var(--mono);padding:3px 8px;border-radius:5px;opacity:0;pointer-events:none;transition:.15s}
+#ctl [data-tip]:hover::after,#ctl [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}}
+#ctl{gap:6px}
+#ctl .ct{display:flex;align-items:center;gap:6px}
+#ctl.min .ct{display:none}
+.ag{display:flex;align-items:center;gap:8px;padding:0 6px}
+.avs{display:flex}
+.av{position:relative;width:24px;height:24px;margin-left:-8px;border-radius:50%;background:var(--c);color:#09070c;font:800 9px var(--mono);display:grid;place-items:center;border:2px solid #0f0c14}
+.av:first-child{margin-left:0}
+.av.act{animation:act 1s ease-out infinite}
+@keyframes act{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 7px transparent}}
+.agt{font:600 12px var(--mono);color:var(--mu);white-space:nowrap}
+.prg{display:flex;align-items:center;gap:8px}
+#cnt{white-space:nowrap}
+.trk{width:90px;height:4px;border-radius:4px;background:#2b2433;overflow:hidden}
+.trk i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 6px rgba(255,45,65,.35);transition:width .3s}
+.pill{font:700 11px var(--mono);padding:5px 10px;border-radius:7px;background:#1a1521;color:var(--mu);border:1px solid var(--bd);white-space:nowrap}
+.pill.run{color:var(--red);border-color:var(--red)}
+.pill.done{color:#7ee0a8;border-color:#2a5a44}
+#ctl #snd{display:inline-flex;gap:6px;padding:0 12px}
+#ctl #snd[aria-pressed=false]{background:var(--red);color:#09070c;font-weight:800}
+#ctl #snd[aria-pressed=false]:hover:not(:disabled){background:#ff5565;color:#09070c}
+#ctl #snd[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--red)}
+/* Compact sizing for the build toolbar */
+#ctl{bottom:10px;padding:3px 5px;gap:4px;border-radius:10px}
+#ctl .ct{gap:3px}
+#ctl button{min-width:28px;height:28px;padding:0 6px;border-radius:6px;font-size:11px}
+#ctl svg{width:14px;height:14px;stroke-width:2}
+#ctl .sep{height:14px;margin:0 3px}
+.ag{gap:6px;padding:0 4px}
+.av{width:18px;height:18px;margin-left:-6px;font-size:8px;border-width:1.5px}
+.agt,#cnt{font-size:10.5px}
+#cnt{margin:0 4px}
+.trk{width:56px;height:3px}
+.pill{font-size:10px;padding:3px 7px;border-radius:5px}
+#ctl #snd{padding:0 8px;gap:5px}
+@media(hover:hover){#ctl [data-tip]::after{font-size:10px;padding:2px 6px;bottom:calc(100% + 8px)}}
+@media(pointer:coarse){#ctl button{min-width:38px;height:38px}}
+/* Finished state: Go live */
+#ctl.gone{display:none}
+#ctl .dn{display:none;align-items:center;gap:8px}
+#ctl.done .dn{display:flex}
+#ctl.done .prg,#ctl.done .pill,#ctl.done #speed,#ctl.done #pause,#ctl.done #skip,#ctl.done .sep1,#ctl.done .agt{display:none}
+#ctl.done #snd span{display:none}
+#ctl.done #snd[aria-pressed=false]{background:transparent;color:var(--mu)}
+#dnt{font:600 11px var(--mono);color:var(--mu);white-space:nowrap}
+#ctl .go{background:var(--red);color:#09070c;font-weight:800;padding:0 12px}
+#ctl .go:hover:not(:disabled){background:#ff5565;color:#09070c}
+.cbk{position:fixed;right:10px;bottom:10px;z-index:60;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(15,12,20,.7);border:1px solid var(--bd);color:var(--mu);opacity:.55;transition:.15s}
+.cbk:hover,.cbk:focus-visible{opacity:1;color:#fff}
+.cbk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(pointer:coarse){.cbk{width:38px;height:38px}}
+#ctl button{white-space:nowrap}

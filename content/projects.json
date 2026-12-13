@@ -1,0 +1,180 @@
+{
+  "projects": [
+    {
+      "name": "PromptNest",
+      "url": "https://promptnestbeta.pages.dev/",
+      "group": "site",
+      "desc": "A place to share and discover AI prompts. Browse by category, save prompts to collections, copy them or open them in an AI assistant. Includes a leaderboard and Google sign-in.",
+      "tags": [
+        "Cloudflare Pages",
+        "Prompts"
+      ],
+      "source": "",
+      "featured": true,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/promptnest.webp",
+      "alt": "PromptNest home page: a search bar, category filters and cards of AI prompts, each with like, copy and open-in-AI buttons."
+    },
+    {
+      "name": "Crafty Studios",
+      "url": "https://craftystudios.pages.dev/",
+      "group": "site",
+      "desc": "Website for a Minecraft content studio. Lists its services, a project shop with video demos, terms and a quote request form.",
+      "tags": [
+        "Cloudflare Pages",
+        "Minecraft"
+      ],
+      "source": "",
+      "featured": true,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/crafty-studios.webp",
+      "alt": "Crafty Studios home page: the headline 'Premium Minecraft content' with Browse shop and Get a quote buttons on a dark background."
+    },
+    {
+      "name": "VisualHook",
+      "url": "https://visualhook.pages.dev/",
+      "group": "tool",
+      "desc": "A browser console for building and sending Discord webhook messages, with an embed editor and live preview. Nothing passes through a server of mine.",
+      "tags": [
+        "Discord",
+        "Webhooks"
+      ],
+      "source": "https://github.com/skullvension/visualhook",
+      "featured": true,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/visualhook.webp",
+      "alt": "VisualHook home page: the headline 'Instant payloads' and a Launch console button, described as a console for Discord developers."
+    },
+    {
+      "name": "SenpaiSpider Fan Hub",
+      "url": "https://senpaispider-fan-hub.pages.dev/",
+      "group": "site",
+      "desc": "An unofficial fan page for the SenpaiSpider community, with community-picked fan pages and the creator's official links.",
+      "tags": [
+        "Cloudflare Pages",
+        "Fan hub"
+      ],
+      "source": "https://github.com/SkullVension/SenpaiSpider-Fan-Hub",
+      "featured": false,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/senpaispider-fan-hub.webp",
+      "alt": "SenpaiSpider Fan Hub: a pink-glow page with a profile card for SenpaiSpider and Instagram, YouTube and Discord buttons."
+    },
+    {
+      "name": "Hunter Info",
+      "url": "https://hunter-info.pages.dev/",
+      "group": "site",
+      "desc": "A personal profile page with an enter screen, background music and links to Discord, Instagram and GitHub.",
+      "tags": [
+        "Cloudflare Pages",
+        "Profile page"
+      ],
+      "source": "https://github.com/skullvension/Hunter-info",
+      "featured": false,
+      "bot": false,
+      "archived": true,
+      "image": "assets/img/projects/hunter-info.webp",
+      "alt": "Hunter's profile page: a glowing 'Hunter' title on a starry dark background, with Discord Server, Instagram and Github buttons."
+    },
+    {
+      "name": "Passly",
+      "url": "https://passly.pages.dev/",
+      "group": "tool",
+      "desc": "A password strength analyzer that shows entropy, estimated crack time and suggestions as you type.",
+      "tags": [
+        "Cloudflare Pages",
+        "Security tool"
+      ],
+      "source": "https://github.com/skullvension/Passly",
+      "featured": true,
+      "bot": false,
+      "archived": true,
+      "image": "assets/img/projects/passly.webp",
+      "alt": "Passly, a password strength and crack-time analyzer: a password field, entropy, crack time and length readouts, and a checklist of requirements."
+    },
+    {
+      "name": "skullscrape",
+      "url": "https://github.com/TheSkullNetwork/skullscrape",
+      "group": "os",
+      "desc": "A single-file command-line tool that pulls emails, phone numbers, social profiles and links from a web page and exports them as log, CSV or JSON.",
+      "tags": [
+        "Python",
+        "CLI"
+      ],
+      "source": "https://github.com/TheSkullNetwork/skullscrape",
+      "featured": false,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/skullscrape.webp",
+      "alt": "Title card for skullscrape: Python, CLI."
+    },
+    {
+      "name": "TheSkull-Bot",
+      "url": "https://github.com/TheSkullNetwork/TheSkull-Bot",
+      "group": "os",
+      "desc": "The Discord bot behind The Skull community: moderation, tickets, a skullboard, suggestions, AFK status and member profile cards.",
+      "tags": [
+        "Discord.js",
+        "SQLite"
+      ],
+      "source": "https://github.com/TheSkullNetwork/TheSkull-Bot",
+      "featured": true,
+      "bot": true,
+      "archived": false,
+      "image": "assets/img/projects/theskull-bot.webp",
+      "alt": "Title card for TheSkull-Bot: Discord.js, SQLite."
+    },
+    {
+      "name": "Skully",
+      "url": "https://github.com/TheSkullNetwork/Skully",
+      "group": "os",
+      "desc": "An AI chat bot for Discord with switchable personas such as roast, helpful, pirate and coder. Keeps short per-channel memory and works with several OpenAI-compatible providers.",
+      "tags": [
+        "Discord.js",
+        "AI chat"
+      ],
+      "source": "https://github.com/TheSkullNetwork/Skully",
+      "featured": false,
+      "bot": true,
+      "archived": false,
+      "image": "assets/img/projects/skully.webp",
+      "alt": "Title card for Skully: Discord.js, AI chat."
+    },
+    {
+      "name": "TheSkull-Website",
+      "url": "https://theskull.vercel.app/",
+      "group": "site",
+      "desc": "Community site for The Skull, a security research and development collective, with resources, articles and bot commands.",
+      "tags": [
+        "Vercel",
+        "Live site"
+      ],
+      "source": "https://github.com/TheSkullNetwork/TheSkull-Website",
+      "featured": true,
+      "bot": false,
+      "archived": false,
+      "image": "assets/img/projects/theskull-website.webp",
+      "alt": "The Skull website: the headline 'A field guide to The Skull', a short description of the Discord community, and Join the Server and TheSkullNetwork buttons on a dark background."
+    },
+    {
+      "name": "Bot Setup Template",
+      "url": "https://github.com/SkullVension/Discord-Bot-Template",
+      "group": "os",
+      "desc": "A starter template for Discord bots in plain JavaScript on Discord.js v14. Comes with moderation logging, a ticket system with transcripts and hot reload for development.",
+      "tags": [
+        "Discord.js",
+        "Template"
+      ],
+      "source": "https://github.com/SkullVension/Discord-Bot-Template",
+      "featured": false,
+      "bot": true,
+      "archived": false,
+      "image": "assets/img/projects/bot-setup-template.webp",
+      "alt": "Title card for Bot Setup Template: Discord.js, Template."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* Component: tech tags */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span,.tg span{font:12px var(--mono);border:1px solid var(--bd);border-radius:6px;padding:3px 10px;background:#0f0c14}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags a{font:12px var(--mono);border:1px solid var(--red);border-radius:6px;padding:6px 10px;text-decoration:none;background:#0f0c14;min-height:32px;transition:.2s}
+.tags a:hover,.tags a:focus-visible{box-shadow:0 0 12px rgba(255,45,65,.05)}

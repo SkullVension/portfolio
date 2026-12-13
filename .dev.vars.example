@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local testing (never commit .dev.vars). In production, set these as encrypted variables in Cloudflare Pages.
+ADMIN_EMAIL=you@example.com
+ADMIN_PASS_HASH=paste the pbkdf2$... value printed by: node scripts/hash-password.js
+SESSION_SECRET=paste a random hex string from: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+GITHUB_TOKEN=fine-grained token, this repo only, Contents: read and write
+GITHUB_REPO=owner/repo-name
+# Optional: omit to use the repository's default branch
+# GITHUB_BRANCH=main
+# Optional bindings: a native rate limiter and a KV namespace for revoking sessions
+# LOGIN_RATE_LIMIT=bound rate-limiting API
+# LOGIN_KV=bound KV namespace
+# SESSION_KV=bound KV namespace

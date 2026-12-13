@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>SkullVension blog</title>
+  <link>https://skullvension.pages.dev/blog/</link>
+  <description>Posts by SkullVension.</description>
+  <language>en</language>
+  <atom:link href="https://skullvension.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>A short Content-Security-Policy that stops most script injection</title>
+    <link>https://skullvension.pages.dev/blog/content-security-policy-basics/</link>
+    <guid isPermaLink="true">https://skullvension.pages.dev/blog/content-security-policy-basics/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <description>What a handful of CSP directives do, and why keeping scripts out of your HTML makes the policy short and strong.</description>
+  </item>
+  <item>
+    <title>Why admin passwords get hashed, and what the iteration count does</title>
+    <link>https://skullvension.pages.dev/blog/pbkdf2-password-hashing/</link>
+    <guid isPermaLink="true">https://skullvension.pages.dev/blog/pbkdf2-password-hashing/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <description>A plain explanation of password hashing with PBKDF2, salts and iteration counts, and the trade-off behind the number.</description>
+  </item>
+  <item>
+    <title>When SQLite is enough for a Discord bot</title>
+    <link>https://skullvension.pages.dev/blog/sqlite-for-a-discord-bot/</link>
+    <guid isPermaLink="true">https://skullvension.pages.dev/blog/sqlite-for-a-discord-bot/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Why a single-file database fits a small bot, and the habits that keep it fast and safe.</description>
+  </item>
+  <item>
+    <title>Putting a static site on Cloudflare Pages</title>
+    <link>https://skullvension.pages.dev/blog/static-site-on-cloudflare-pages/</link>
+    <guid isPermaLink="true">https://skullvension.pages.dev/blog/static-site-on-cloudflare-pages/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <description>What Cloudflare Pages needs from a repo, and the special files and folder that make it more than a file host.</description>
+  </item>
+</channel>
+</rss>

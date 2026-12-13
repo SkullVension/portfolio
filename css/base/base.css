@@ -1,0 +1,16 @@
+/* Base: design tokens, reset, focus, build visibility */
+:root{--bg:#09070c;--red:#ff2d41;--pn:#121017;--bd:#26212e;--tx:#efeaf3;--mu:#9a94a6;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--disp:Anton,Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(600px 420px at 0 0,rgba(130,70,210,.09),transparent),radial-gradient(700px 500px at 100% 100%,rgba(255,45,65,.07),transparent);
+background-size:40px 40px,40px 40px,auto,auto;background-attachment:fixed}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+[hidden]{display:none!important}
+.b{visibility:hidden}
+.b.on{visibility:visible;animation:pop .4s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.ty .h{visibility:hidden}

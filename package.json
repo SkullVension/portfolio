@@ -1,0 +1,7 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js && node scripts/build-source.js && node scripts/build-public.js"
+  }
+}

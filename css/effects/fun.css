@@ -1,0 +1,40 @@
+/* Effects: matrix rain and falling skulls */
+.fx-rain{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none;transition:opacity .6s}
+.skull-fall{position:fixed;top:-40px;z-index:90;pointer-events:none;animation:skfall linear forwards}
+@keyframes skfall{to{transform:translateY(115vh) rotate(360deg)}}
+
+/* secret: fake wipe */
+.fx-wipe{position:fixed;inset:0;z-index:300;background:#000;color:#ff2d41;display:grid;place-items:start start;font:600 14px "JetBrains Mono",monospace;padding:28px 32px;opacity:0;transition:opacity .8s}
+.fx-wipe.on{opacity:1}
+.fx-wipe::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+.fx-wipe pre{margin:0;text-align:left;white-space:pre-wrap;max-width:min(780px,92vw);line-height:1.7;color:#d8d2e0;font:inherit;font-weight:400}
+.fx-wipe .e{color:#ff2d41;font-weight:600}
+.fx-wipe .pct{margin-top:8px;color:#9a949f}
+.fx-wipe .cur{display:inline-block;width:8px;height:1em;background:#ff2d41;vertical-align:-2px;animation:wblink 1s steps(1) infinite}
+@keyframes wblink{50%{opacity:0}}
+.fx-wipe .bar{width:min(360px,80vw);height:6px;border:1px solid #ff2d41;margin:12px 0 0;border-radius:3px;overflow:hidden}
+.fx-wipe .bar i{display:block;height:100%;width:0;background:#ff2d41;transition:width .12s linear}
+#prev section.dead{opacity:0;transform:translateY(10px) skewX(-3deg);filter:blur(3px);transition:opacity 1.1s,transform 1.1s,filter 1.1s}
+#prev.wipe-glitch{animation:wglitch .25s steps(2) infinite}
+#prev.wipe-glitch.hard{animation-duration:.12s}
+@keyframes wglitch{0%{transform:translate(0,0)}50%{transform:translate(-3px,2px)}100%{transform:translate(2px,-2px)}}
+@media (prefers-reduced-motion:reduce){#prev.wipe-glitch{animation:none}}
+
+.fx-wipe .log{margin:0;display:flex;flex-direction:column;justify-content:flex-end;height:calc(100vh - 56px);width:min(980px,96vw);overflow:hidden;text-align:left;white-space:pre-wrap;font-size:13px;line-height:1.55;color:#c9c3d2;font-weight:400}
+.fx-wipe .sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.fx-wipe .lg{margin:0;font:400 5px/5.2px "JetBrains Mono",monospace;color:#cfc9d8;white-space:pre;text-align:left}
+.fx-wipe .nm{font:400 44px Anton,Impact,sans-serif;letter-spacing:.14em;color:#f4f2f6}
+.fx-wipe .sb{color:#9a949f;letter-spacing:.08em;font-weight:400}
+.fx-wipe .spin{width:26px;height:26px;border:3px solid #2a2530;border-top-color:#ff2d41;border-radius:50%;animation:wspin 1s linear infinite;margin-top:6px}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.fx-wipe .sp .bar{margin:6px 0 0}
+.fx-wipe .sp .pct{color:#d8d2e0;font-weight:400}
+.fx-wipe .sp .cf{color:#6b6575;font-weight:400;font-size:12px;min-height:1.2em}
+.fx-wipe .mn{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.fx-wipe .mt{font:400 30px Anton,Impact,sans-serif;letter-spacing:.12em;color:#f4f2f6}
+.fx-wipe .md{color:#9a949f;margin:8px 0 18px;font-weight:400}
+.fx-wipe .mo{border:1px solid #3a3440;padding:8px;min-width:min(360px,86vw);text-align:left}
+.fx-wipe .op{padding:7px 14px;cursor:pointer;color:#d8d2e0;font-weight:400}
+.fx-wipe .op.on{background:#ff2d41;color:#fff}
+.fx-wipe .mh,.fx-wipe .mc{color:#6b6575;margin-top:14px;font-size:12px;font-weight:400;min-height:1.2em}
+.fx-wipe .pw{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#6b6575;font-weight:400;line-height:1.8}

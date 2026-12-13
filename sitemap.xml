@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://skullvension.pages.dev/</loc></url>
+  <url><loc>https://skullvension.pages.dev/projects/</loc></url>
+  <url><loc>https://skullvension.pages.dev/blog/</loc></url>
+  <url><loc>https://skullvension.pages.dev/blog/content-security-policy-basics/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://skullvension.pages.dev/blog/pbkdf2-password-hashing/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://skullvension.pages.dev/blog/sqlite-for-a-discord-bot/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://skullvension.pages.dev/blog/static-site-on-cloudflare-pages/</loc><lastmod>2026-12-06</lastmod></url>
+</urlset>

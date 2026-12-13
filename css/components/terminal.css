@@ -1,0 +1,22 @@
+/* Component: interactive terminal */
+.term{margin-top:14px;background:#08060b;border:1px solid var(--bd);border-radius:10px;overflow:hidden;font:13px/1.6 var(--mono);transition:.2s}
+.term:focus-within{border-color:var(--red);box-shadow:0 0 18px rgba(255,45,65,.20)}
+.tbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--bd);background:#0d0a12;color:var(--mu)}
+.tout{height:240px;overflow:auto;padding:12px;color:#cfc8d8}
+.tout a{color:var(--red)}
+.tout b{color:#fff}
+.tout .cmd{color:#fff;margin-top:6px}
+.tout .er{color:#ff8a94}
+.mu{color:var(--mu)}
+.ps{color:var(--red);font-weight:600}
+.tin{display:flex;align-items:center;gap:8px;padding:2px 12px;border-top:1px solid var(--bd)}
+.tin input{flex:1;background:transparent;border:0;color:#fff;font:16px var(--mono);min-height:46px;padding:0}
+.tin input:focus{outline:none}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tchips button{min-height:44px;padding:0 16px;border:1px solid var(--bd);border-radius:8px;background:var(--pn);font:600 13px var(--mono);transition:.2s}
+.tchips button:hover,.tchips button:focus-visible{border-color:var(--red);box-shadow:0 0 14px rgba(255,45,65,.04);transform:translateY(-2px)}
+.tout pre{font:inherit;white-space:pre;overflow-x:auto;margin:6px 0;color:#cfc8d8}
+.tout pre.sk{font-family:"DejaVu Sans Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none;font-size:7px;line-height:1.05;color:var(--red);margin:8px 0}
+.tout .nf{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.tout .nf pre{margin:6px 0}
+.tin.root{background:rgba(255,45,65,.07)}.tin.root .ps{color:#fff;background:var(--red,#ff2d41);border-radius:4px;padding:0 6px}

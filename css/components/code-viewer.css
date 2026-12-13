@@ -1,0 +1,11 @@
+/* Component: code viewer */
+#editor{border-right:1px solid var(--bd);display:flex;flex-direction:column;min-width:0;min-height:0;background:#0c0a10}
+#tab{font:12px var(--mono);padding:8px 12px;border-bottom:1px solid var(--bd);color:var(--tx)}
+#code{flex:1;overflow:auto;padding:12px;font:12px/1.7 var(--mono);color:#cfc8d8;white-space:pre}
+#code i{font-style:normal}
+.k{color:#ff6b7a}
+.a{color:#ffb86b}
+.s{color:#7ee0a8}
+#code{counter-reset:l}
+#code>div::before{counter-increment:l;content:counter(l);display:inline-block;width:3.2em;margin-right:12px;text-align:right;color:#8b8498}
+.c{color:#a39caf}

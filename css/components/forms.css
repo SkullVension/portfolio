@@ -1,0 +1,5 @@
+/* Component: contact form */
+form{display:grid;gap:10px;max-width:520px}
+label{font:600 12px var(--mono);color:var(--mu);display:grid;gap:4px}
+input,textarea{background:#0d0a12;border:1px solid var(--bd);border-radius:8px;padding:12px;color:var(--tx);font:inherit;min-height:44px}
+input:focus,textarea:focus{border-color:var(--red);outline:2px solid #fff}
