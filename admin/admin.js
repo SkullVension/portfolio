@@ -165,8 +165,9 @@
   }
 
   async function editPost(slug) {
-    let p = { slug: "", title: "", date: new Date().toISOString().slice(0, 10), summary: "", draft: true, body: "" };
+    let p = { slug: "", sha: null, title: "", date: new Date().toISOString().slice(0, 10), summary: "", draft: true, body: "" };
     if (slug) { try { p = await api("GET", "post?slug=" + encodeURIComponent(slug)); } catch (x) { return say(x.message, true); } }
+    let psha = p.sha || null;
     const f = { slug: inp(p.slug), title: inp(p.title), date: inp(p.date, "date"), summary: h("textarea", { rows: 2, value: p.summary }), body: h("textarea", { rows: 16, value: p.body }), draft: h("input", { type: "checkbox", checked: p.draft }) };
     if (slug) f.slug.readOnly = true;
     const up = h("input", { type: "file", accept: "image/*", onchange: async () => {
@@ -175,7 +176,8 @@
     } });
     const save = async () => {
       try {
-        await api("PUT", "post", { slug: f.slug.value.trim(), title: f.title.value, date: f.date.value, summary: f.summary.value, draft: f.draft.checked, body: f.body.value });
+        const d = await api("PUT", "post", { slug: f.slug.value.trim(), sha: psha, title: f.title.value, date: f.date.value, summary: f.summary.value, draft: f.draft.checked, body: f.body.value });
+        psha = d.sha || psha;
         posts = (await api("GET", "content")).posts;
         if (!slug) await editPost(f.slug.value.trim());
         say("Saved. The site updates in about a minute.");

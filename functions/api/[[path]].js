@@ -11,7 +11,7 @@ const text = (v, max) => { const s = str(v, max); if (/[<>\u0000-\u001f]/.test(s
 const https = (v, max, host) => {
   const s = str(v, max); let u;
   try { u = new URL(s); } catch { throw bad("Invalid link"); }
-  if (u.protocol !== "https:" || (host && u.hostname !== host)) throw bad("Link must use https" + (host ? " and point to " + host : ""));
+  if (u.protocol !== "https:" || u.username || u.password || (host && u.hostname !== host)) throw bad("Link must use https" + (host ? " and point to " + host : ""));
   return s;
 };
 const validDate = (d) => {
@@ -46,19 +46,22 @@ function composePost(p) {
   const body = typeof p.body === "string" ? p.body.slice(0, 100000).trim() : "";
   return `---\ntitle: ${line(title)}\ndate: ${date}\nsummary: ${line(summary)}\n${p.draft ? "draft: true\n" : ""}---\n${body}\n`;
 }
-function parsePost(slug, t) {
+function parsePost(slug, t, sha) {
   const m = t.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/), d = {};
   if (m) m[1].split("\n").forEach((l) => { const i = l.indexOf(":"); if (i > 0) d[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
-  return { slug, title: d.title || slug, date: d.date || "", summary: d.summary || "", draft: d.draft === "true", body: m ? m[2].trim() : t };
+  return { slug, sha: sha || null, title: d.title || slug, date: d.date || "", summary: d.summary || "", draft: d.draft === "true", body: m ? m[2].trim() : t };
 }
 
 async function login(request, env) {
   if (!env.ADMIN_EMAIL || !env.ADMIN_PASS_HASH || String(env.SESSION_SECRET || "").length < 32) return json({ error: "Login is not configured (SESSION_SECRET must be at least 32 characters)" }, 500);
   const guard = await loginGuard(request, env);
+  if (Number(request.headers.get("content-length") || 0) > 4096) return json({ error: "Bad request" }, 400);
   const b = await readBody(request);
-  const okEmail = await same(String(b.email || "").trim().toLowerCase(), env.ADMIN_EMAIL.trim().toLowerCase());
+  const email = String(b.email || "").trim().toLowerCase(), pw = String(b.password || "");
+  if (email.length > 254 || pw.length > 256) return json({ error: "Bad request" }, 400);
+  const okEmail = await same(email, env.ADMIN_EMAIL.trim().toLowerCase());
   let okPass;
-  try { okPass = await checkPassword(String(b.password || ""), env.ADMIN_PASS_HASH); }
+  try { okPass = await checkPassword(pw, env.ADMIN_PASS_HASH); }
   catch (e) { console.error("password check failed:", e && e.message); return json({ error: "Password check failed on the server. Regenerate ADMIN_PASS_HASH with scripts/hash-password.js (100000 iterations)." }, 500); }
   if (!(okEmail && okPass)) {
     await guard.fail();
@@ -103,13 +106,15 @@ export async function onRequest({ request, env: rawEnv, params }) {
         if (!SLUG.test(slug)) return json({ error: "Invalid slug" }, 400);
         if (method === "DELETE") { await ghDelete(env, `content/blog/${slug}.md`, "Admin: delete post " + slug); return json({ ok: true }); }
         const f = await ghText(env, `content/blog/${slug}.md`);
-        return f ? json(parsePost(slug, f.text)) : json({ error: "Not found" }, 404);
+        return f ? json(parsePost(slug, f.text, f.sha)) : json({ error: "Not found" }, 404);
       }
       if (method === "PUT") {
         const b = await readBody(request), slug = str(b.slug, 80);
         if (!SLUG.test(slug)) return json({ error: "Slug: lowercase letters, numbers and dashes only" }, 400);
-        await ghPut(env, `content/blog/${slug}.md`, toB64(te.encode(composePost(b))), "Admin: save post " + slug);
-        return json({ ok: true });
+        const cur = await ghText(env, `content/blog/${slug}.md`);
+        if ((b.sha || null) !== (cur ? cur.sha : null)) return json({ error: "The post on GitHub changed, or a post with this slug already exists. Reload and try again. Nothing was saved." }, 409);
+        const saved = await ghPut(env, `content/blog/${slug}.md`, toB64(te.encode(composePost(b))), "Admin: save post " + slug);
+        return json({ ok: true, sha: saved && saved.content ? saved.content.sha : null });
       }
     }
     if (route === "upload" && method === "POST") {

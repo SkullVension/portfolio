@@ -16,12 +16,16 @@ const MAIL = "skullvension@proton.me";
 const GL = { site: "Website", tool: "Web tool", os: "Source code" };
 
 // ---------- Markdown ----------
-const inl = (s) => esc(s)
-  .replace(/`([^`]+)`/g, "<code>$1</code>")
-  .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-  .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-  .replace(/!\[([^\]]*)\]\(((?:https:\/\/|\/(?!\/))[^)\s]*)\)/g, '<img src="$2" alt="$1" loading="lazy">')
-  .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/(?!\/)|#|mailto:)[^)\s]*)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>');
+const inl = (s) => {
+  const tok = [];
+  const hold = (h) => { tok.push(h); return "\uE000" + (tok.length - 1) + "\uE001"; };
+  let t = String(s).replace(/`([^`]+)`/g, (_, c) => hold("<code>" + esc(c) + "</code>"));
+  t = esc(t);
+  t = t.replace(/!\[([^\]]*)\]\(((?:https:\/\/|\/(?!\/))[^)\s]*)\)/g, (_, alt, u) => hold('<img src="' + u + '" alt="' + alt + '" loading="lazy">'));
+  t = t.replace(/\[([^\]]+)\]\(((?:https:\/\/|\/(?!\/)|#|mailto:)[^)\s]*)\)/g, (_, label, u) => hold('<a href="' + u + '" rel="noopener noreferrer">' + label + '</a>'));
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return t.replace(/\uE000(\d+)\uE001/g, (_, i) => tok[+i]);
+};
 function md(src) {
   let o = "", p = [], ul = [], code = null;
   const fp = () => { if (p.length) { o += "<p>" + inl(p.join(" ")) + "</p>\n"; p = []; } };

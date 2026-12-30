@@ -5,14 +5,13 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const files = ["index.html", "404.html"];
-const isDraft = (p) => /^content\/blog\/.+\.md$/.test(p) && /^draft:\s*true\s*$/im.test((fs.readFileSync(path.join(root, p), "utf8").replace(/\r\n?/g, "\n").match(/^---\n([\s\S]*?)\n---/) || [, ""])[1]);
 const walk = (dir) => {
   fs.readdirSync(path.join(root, dir), { withFileTypes: true })
     .sort((a, b) => a.name.localeCompare(b.name))
     .forEach((e) => {
       const p = dir + "/" + e.name;
       if (e.isDirectory()) walk(p);
-      else if (p !== "js/data/source.js" && !isDraft(p)) files.push(p);
+      else if (p !== "js/data/source.js") files.push(p);
     });
 };
 ["css", "js", "projects", "blog"].forEach(walk);

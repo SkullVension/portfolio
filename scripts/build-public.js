@@ -11,10 +11,3 @@ fs.mkdirSync(out, { recursive: true });
 if (fs.existsSync(path.join(root, "_routes.json"))) fs.copyFileSync(path.join(root, "_routes.json"), path.join(out, "_routes.json"));
 ["admin", "assets", "blog", "css", "js", "projects"].forEach((d) => fs.cpSync(path.join(root, d), path.join(out, d), { recursive: true }));
 console.log("Copied public files to dist/");
-
-// Draft posts must never be served: remove them from the published copy.
-const bd = path.join(out, "content", "blog");
-if (fs.existsSync(bd)) fs.readdirSync(bd).filter((f) => f.endsWith(".md")).forEach((f) => {
-  const m = fs.readFileSync(path.join(bd, f), "utf8").replace(/\r\n?/g, "\n").match(/^---\n([\s\S]*?)\n---/);
-  if (m && /^draft:\s*true\s*$/im.test(m[1])) fs.rmSync(path.join(bd, f));
-});

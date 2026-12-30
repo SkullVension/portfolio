@@ -60,7 +60,7 @@
   const K = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   let k = 0;
   addEventListener("keydown", (e) => {
-    if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     k = key === K[k] ? k + 1 : key === K[0] ? 1 : 0;
     if (k === K.length) {
