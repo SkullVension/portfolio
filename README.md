@@ -164,6 +164,7 @@ The live site is hosted on **Cloudflare Pages**, and the repository also include
 3. Set the build command to `npm run build` and the output directory to `dist`.
 4. Add the environment variables from `.dev.vars.example` in the project settings.
 5. Deploy. Every push to `main` automatically triggers a fresh deployment.
+6. On Cloudflare Pages, open the project's **Metrics** tab and enable **Web Analytics**. The CSP in `_headers` and `vercel.json` already allows the injected beacon (`static.cloudflareinsights.com` and `cloudflareinsights.com`), so no code snippet or token is needed.
 
 ---
 
